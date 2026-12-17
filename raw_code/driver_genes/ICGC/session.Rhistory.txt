@@ -1,0 +1,512 @@
+set2 <- as.data.frame(set2)
+tu1 <- venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("NCG" , "longth"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'NCG.png',
+output=TRUE)
+View(set1)
+View(set2)
+##########################################################
+baseTCGA <- read.csv("./work/TCGA_data原数据.csv",header = T)
+View(baseTCGA)
+View(baseTCGA)
+colnames(baseTCGA)[1] <- "driver_gene"
+View(baseTCGA)
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+View(baseTCGA)
+set1 <- baseTCGA[,1]
+set2 <- longth[,2]
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+tu1 <- venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("baseTCGA" , "longth"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'baseTCGA.png',
+output=TRUE)
+##########################################################
+uniquedata <- read.csv("./work/unique_combined_data.csv",header = T)
+View(uniquedata)
+View(uniquedata)
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+set1 <- uniquedata[,1]
+set2 <- longth[,2]
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+tu1 <- venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("uniquedata" , "longth"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'uniquedata.png',
+output=TRUE)
+unique(uniquedata[,1])
+unique(longthp[,2])
+unique(longth[,2])
+unique(longth$driver_gene)
+rm(list = ls())
+library(KEGGREST)
+library(stringr)
+##提取KEGG所有的通路
+hsa_path <- keggLink("pathway","hsa")
+#KEGG共收集8443个相关通路的基因
+length(unique(names(hsa_path)))
+#涉及通路353个
+length(unique(hsa_path))
+#代谢相关的通路在KEGG中以“00……”开头，提取”00……“开头通路共84个
+pathway= unique(hsa_path)[grepl('hsa00',unique(hsa_path))];length(pathway)
+#提取这84个通路的基因
+hsa_info <- lapply(pathway, keggGet)
+View(hsa_info)
+gene_symbol = unlist(lapply( hsa_info , function(x) {
+g = x[[1]]$GENE
+str_split(g[seq(2,length(g),by=2)],';',simplify = T)[,1]
+}))
+gene_ID = unlist(lapply( hsa_info , function(x) {
+g = x[[1]]$GENE
+paste0("hsa:",g[seq(1,length(g),by=2)])
+}))
+unique(gene_symbol)
+pathwayname = unlist(lapply( hsa_info , function(x) {
+g = x[[1]]$GENE
+h= x[[1]]$NAME
+rep(h,time = length(g))
+}))
+pathway_ID = unlist(lapply( hsa_info , function(x) {
+g = x[[1]]$GENE
+h= x[[1]]$ENTRY
+rep(h,time = length(g))
+}))
+genelist <- data.frame(pathwayname,pathway_ID,gene_symbol)
+length(g)
+g = x[[1]]$GENE
+View(genelist)
+unique(genelist$gene_symbol)
+unique(longth$driver_gene)
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+unique(longth$driver_gene)
+View(genelist)
+unique(genelist[,3])
+install.packages("VennDiagram")
+unique(cosmic_data_tcga$driver_gene)
+library(readxl)
+cosmic_data_tcga <- read_excel("cosmic_data_tcga.xlsx")
+View(cosmic_data_tcga)
+unique(cosmic_data_tcga$driver_gene)
+##########################################################
+uniquedata <- read.csv("./work/unique_combined_data.csv",header = T)
+unique(uniquedata$driver_gene)
+##########################################
+uniquedata <- read.csv("./work/unique_combined_data.csv",header = T)
+library(tidyverse)
+View(uniquedata)
+x1 = uniquedata %>% group_split(Cancer_type); x1
+View(x1)
+x1 = uniquedata %>% group_split(Cancer_type)
+View(x1)
+x1 = uniquedata %>% group_split(Cancer_type)
+View(x1)
+View(x1[[1]])
+View(x1[[2]])
+View(x1[[3]])
+View(x1[[4]])
+View(x1[[5]])
+View(x1[[90]])
+##########################################
+uniquedata <- read.csv("./work/Cancer_type_unique_data.csv",header = T)
+library(tidyverse)
+View(uniquedata)
+x1 = uniquedata %>% group_split(Cancer_type)
+View(x1)
+View(x1)
+write.csv (x1, file ="./work/x1.csv",  row.names =F, quote =TRUE)
+x1 %>% write.csv ([[1]], file ="./work/x1.csv",  row.names =F, quote =TRUE)
+x2 <- x1[[1]]
+write.csv (x2, file ="./work/x2.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[2]]
+write.csv (x2, file ="./work/x3.csv",  row.names =F, quote =TRUE)
+x2 <- x1[[1]]
+write.csv (x2, file ="./work/x1.csv",  row.names =F, quote =TRUE)
+x2 <- x1[[3]]
+write.csv (x2, file ="./work/x4.csv",  row.names =F, quote =TRUE)
+x2 <- x1[[1]]
+write.csv (x2, file ="./work/x2.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[2]]
+write.csv (x2, file ="./work/x2.csv",  row.names =F, quote =TRUE)
+x2 <- x1[[1]]
+write.csv (x2, file ="./work/x1.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[2]]
+write.csv (x2, file ="./work/x2.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[3]]
+write.csv (x2, file ="./work/x3.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[4]]
+write.csv (x2, file ="./work/x4.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[5]]
+write.csv (x2, file ="./work/x5.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[6]]
+write.csv (x2, file ="./work/x6.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[7]]
+write.csv (x2, file ="./work/x7.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[8]]
+write.csv (x2, file ="./work/x8.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[9]]
+write.csv (x2, file ="./work/x9.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[10]]
+write.csv (x2, file ="./work/x10.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[11]]
+write.csv (x2, file ="./work/x11.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[12]]
+write.csv (x2, file ="./work/x12.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[13]]
+write.csv (x2, file ="./work/x13.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[14]]
+write.csv (x2, file ="./work/x14.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[15]]
+write.csv (x2, file ="./work/x15.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[16]]
+write.csv (x2, file ="./work/x16.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[17]]
+write.csv (x2, file ="./work/x17.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[18]]
+write.csv (x2, file ="./work/x18.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[19]]
+write.csv (x2, file ="./work/x19.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[20]]
+write.csv (x2, file ="./work/x20.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[21]]
+write.csv (x2, file ="./work/x21.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[22]]
+write.csv (x2, file ="./work/x22.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[23]]
+write.csv (x2, file ="./work/x23.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[24]]
+write.csv (x2, file ="./work/x24.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[25]]
+write.csv (x2, file ="./work/x25.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[26]]
+write.csv (x2, file ="./work/x26.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[27]]
+write.csv (x2, file ="./work/x27.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[28]]
+write.csv (x2, file ="./work/x28.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[29]]
+write.csv (x2, file ="./work/x29.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[30]]
+write.csv (x2, file ="./work/x30.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[31]]
+write.csv (x2, file ="./work/x31.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[32]]
+write.csv (x2, file ="./work/x32.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[33]]
+write.csv (x2, file ="./work/x33.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[34]]
+write.csv (x2, file ="./work/x34.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[35]]
+write.csv (x2, file ="./work/x35.csv",  row.names =F, quote =TRUE)
+############
+x2 <- x1[[36]]
+write.csv (x2, file ="./work/x36.csv",  row.names =F, quote =TRUE)
+##########################################
+uniquedata <- read.csv("./work/Cancer_type_unique_data.csv",header = T)
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+View(uniquedata)
+################取交集
+longth.unique <- merge(longth,Cancer_type_unique_data,by = "driver_gene")
+################取交集
+longth.unique <- merge(longth,uniquedata,by = "driver_gene")
+View(longth.unique)
+View(longth.unique)
+NCGdata <- read.csv("./work/NCG_data.csv",header = T)
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+longth.NCG <- merge(longth,NCGdata,by = "driver_gene")
+View(longth.NCG)
+View(longth.NCG)
+View(longth.NCG)
+#########################################
+set1 <- NCGdata[,1]
+set1 <- as.data.frame(set1)
+View(set1)
+unique(set1[,1])
+unique(set1)
+DriverDBdata <- read.csv("./work/DriverDB_data.csv",header = T)
+Intogendata <- read.csv("./work/Intogen_data.csv",header = T)
+NCGdata <- read.csv("./work/NCG_data.csv",header = T)
+library(readxl)
+cosmic_data_tcga <- read_excel("cosmic_data_tcga.xlsx")
+View(cosmic_data_tcga)
+library(readxl)
+tcga_data <- read_excel("tcga_data.xlsx")
+View(tcga_data)
+install.packages("VennDiagram")
+library(VennDiagram)
+longth.tcga <- merge(longth,tcga_data,by = "driver_gene")
+longth <- read.csv("./work/长格式.csv",header = T)
+colnames(longth)[2] <- "driver_gene"
+library(VennDiagram)
+set1 <- longth[,2]
+set1 <- unique(set1)
+set2 <- cosmic_data_tcga[,2]
+set2 <_ unique(set2)
+View(set2)
+set2 <- unique(set2)
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("longth","cosmic"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'cosmic.png',
+output=TRUE)
+View(set2)
+View(set1)
+View(set2)
+venn.diagram(x = list(set1$set1,set2$driver_gene),
+category.names = c("longth","cosmic"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'cosmic.png',
+output=TRUE)
+###################################################
+set1 <- DriverDBdata[,1]
+set2 <- longth[,2]
+set1 <- unique(set1)
+set2 <- unique(set2)
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+###################################################
+set1 <- DriverDBdata[,1]
+set1 <- unique(set1)
+set2 <- longth[,2]
+set2 <- unique(set2)
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+tu1 <- venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("DriverDB" , "longth"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'DriverDB.png',
+output=TRUE)
+##########################################
+uniquedata <- read.csv("./work/Cancer_type_unique_data.csv",header = T)
+################取交集
+longth.unique <- merge(longth,uniquedata,by = "driver_gene")
+View(longth.unique)
+set1 <- subset(uniquedata$Cancer_type == ACC)
+View(uniquedata)
+set1 <- subset(uniquedata$Cancer_type == "ACC")
+set1 <- subset(uniquedata,Cancer_type == "ACC")
+View(set1)
+View(set1)
+set1 <- subset(longth.unique,Cancer_type == "ACC")
+View(set1)
+unique(set1)
+unique(set1$driver_gene)
+View(longth.unique)
+set1 <- paste(longth.unique$driver_gene,longth.unique$source)
+longth.unique$new <- paste(longth.unique$driver_gene,longth.unique$source)
+View(longth.unique)
+longth.unique[!duplicated(longth.unique$new), ]
+longth.unique <- longth.unique[!duplicated(longth.unique$new), ]
+View(longth.unique)
+write.csv (longth.unique, file ="./work/计数.csv",  row.names =F, quote =TRUE)
+####################
+exclude <- read.csv("./work/出去TCGA外的癌种.csv",header = T)
+View(exclude)
+exclude1 <- unique(exclude[,2])
+write.csv(exclude1,file ="./work/exclude.csv",header = T)
+write.csv(exclude1,file ="./work/exclude.csv", row.names =F, quote =TRUE)
+##########################################
+uniquedata <- read.csv("./work/Cancer_type_unique_data.csv",header = T)
+##########################################################
+uniquedata <- read.csv("./work/unique_combined_data.csv",header = T)
+View(uniquedata)
+tu1 <- unique(uniquedata[,2])
+write.csv(tu1,file ="./work/exclude.csv", row.names =F, quote =TRUE)
+longth <- read.csv("./work/长格式.csv",header = T)
+longth <- read.csv("./work/长格式.csv",header = T)
+View(longth)
+View(longth)
+GO_unique_width <- read.csv("./work/GO_unique_width.csv",header = T)
+View(GO_unique_width)
+View(longth)
+View(GO_unique_width)
+View(longth)
+View(GO_unique_width)
+View(longth)
+View(GO_unique_width)
+colnames(GO_unique_width)[1] <- "Genes"
+View(GO_unique_width)
+View(longth)
+length_GO <- merge(longth,GO_unique_width,by = "Genes")
+View(length_GO)
+unique(length_GO$Genes)
+length_GO_unique <- unique(length_GO$Genes)
+length_GO_unique <- as.data.frame(length_GO_unique)
+View(GO_unique_width)
+##########################################
+uniquedata <- read.csv("./work/Cancer_type_unique_data.csv",header = T)
+View(uniquedata)
+View(length_GO)
+View(length_GO)
+View(GO_unique_width)
+View(uniquedata)
+colnames(uniquedata)[1] <- "Genes"
+View(uniquedata)
+length_GO <- merge(uniquedata,GO_unique_width,by = "Genes")
+View(length_GO)
+length_GO_unique <- unique(length_GO$Genes)
+length_GO_unique <- as.data.frame(length_GO_unique)
+View(length_GO_unique)
+write.csv(length_GO_unique,file ="./work/length_GO_unique.csv", row.names =F, quote =TRUE)
+###############计数
+longth.unique <- merge(GO_unique_width,uniquedata,by = "Genes")
+###############计数
+GO_unique <- merge(GO_unique_width,uniquedata,by = "Genes")
+View(GO_unique)
+View(GO_unique)
+View(GO_unique)
+View(GO_unique)
+GO_unique$new <- paste(GO_unique$Genes,GO_unique$source)
+View(GO_unique)
+GO_unique <- GO_unique[!duplicated(GO_unique$new), ]
+View(GO_unique)
+GO_unique$new <- paste(GO_unique$Genes,GO_unique$Cancer_type)
+###############计数
+GO_unique <- merge(GO_unique_width,uniquedata,by = "Genes")
+GO_unique$new <- paste(GO_unique$Genes,GO_unique$Cancer_type)
+GO_unique <- GO_unique[!duplicated(GO_unique$new), ]
+View(GO_unique)
+write.csv (GO_unique, file ="./work/计数GO_unique.csv",  row.names =F, quote =TRUE)
+mydata1 <- read.csv(file = "./icgc/整合后/总/BLCA.csv",header = T)
+mydata2 <- read.csv(file = "./icgc/整合后/总/BPLL.csv",header = T)
+mydata3 <- read.csv(file = "./icgc/整合后/总/BRCA.csv",header = T)
+mydata4<- read.csv(file = "./icgc/整合后/总/CHOL(总).csv",header = T)
+colnames(mydata4)[1] <- "gene_symbol"
+mydata5 <- read.csv(file = "./icgc/整合后/总/CLLE.csv",header = T)
+mydata6 <- read.csv(file = "./icgc/整合后/总/CMDI.csv",header = T)
+mydata7 <- read.csv(file = "./icgc/整合后/总/COCA.csv",header = T)
+mydata8 <- read.csv(file = "./icgc/整合后/总/DLBC(总).csv",header = T)
+colnames(mydata8)[1] <- "gene_symbol"
+mydata9 <- read.csv(file = "./icgc/整合后/总/ESCA.csv",header = T)
+mydata10 <- read.csv(file = "./icgc/整合后/总/HNSC(总).csv",header = T)
+colnames(mydata10)[1] <- "gene_symbol"
+mydata11 <- read.csv(file = "./icgc/整合后/总/LAML(总).csv",header = T)
+colnames(mydata11)[1] <- "gene_symbol"
+mydata12 <- read.csv(file = "./icgc/整合后/总/LIHC(总).csv",header = T)
+colnames(mydata12)[1] <- "gene_symbol"
+mydata13<- read.csv(file = "./icgc/整合后/总/LUSC.csv",header = T)
+mydata14 <- read.csv(file = "./icgc/整合后/总/NBL.csv",header = T)
+mydata15 <- read.csv(file = "./icgc/整合后/总/NKTL.csv",header = T)
+mydata16 <- read.csv(file = "./icgc/整合后/总/OV.csv",header = T)
+mydata17 <- read.csv(file = "./icgc/整合后/总/PAAD(总).csv",header = T)
+colnames(mydata17)[1] <- "gene_symbol"
+mydata18 <- read.csv(file = "./icgc/整合后/总/PAEN.csv",header = T)
+mydata19 <- read.csv(file = "./icgc/整合后/总/PBCA.csv",header = T)
+mydata20 <- read.csv(file = "./icgc/整合后/总/PEME.csv",header = T)
+mydata21 <- read.csv(file = "./icgc/整合后/总/PRAD(总).csv",header = T)
+colnames(mydata21)[1] <- "gene_symbol"
+mydata22 <- read.csv(file = "./icgc/整合后/总/RECA.csv",header = T)
+mydata23 <- read.csv(file = "./icgc/整合后/总/RT.csv",header = T)
+mydata24 <- read.csv(file = "./icgc/整合后/总/SARC(总).csv",header = T)
+colnames(mydata24)[1] <- "gene_symbol"
+mydata25 <- read.csv(file = "./icgc/整合后/总/SKCM(总).csv",header = T)
+colnames(mydata25)[1] <- "gene_symbol"
+mydata26 <- read.csv(file = "./icgc/整合后/总/STAD(总).csv",header = T)
+colnames(mydata26)[1] <- "gene_symbol"
+mydata27 <- read.csv(file = "./icgc/整合后/总/THCA.csv",header = T)
+mydata28 <- read.csv(file = "./icgc/整合后/总/UCEC(总).csv",header = T)
+colnames(mydata28)[1] <- "gene_symbol"
+mydata29 <- read.csv(file = "./icgc/整合后/总/WT.csv",header = T)
+data <- rbind(mydata1,mydata2,mydata3,mydata4,mydata5,mydata6,mydata7,mydata8,mydata9,mydata10,mydata11,mydata12,mydata13,mydata14,mydata15,mydata16,mydata17,mydata18,mydata19,mydata20,mydata21,mydata22,mydata23,mydata24,mydata25,mydata26,mydata27,mydata28,mydata29)
+unique_gene <- unique(data$gene_symbol)
+unique_gene <- as.data.frame(unique_gene)
+unique_gene <- unique_gene[complete.cases(unique_gene),]
+unique_gene <- as.data.frame(unique_gene)
+########################################
+KEGG <- read.csv(file = "./work/长格式.csv",header = T)
+View(KEGG)
+KEGG <- unique(KEGG$Genes)
+KEGG <- as.data.frame(KEGG)
+KEGG <- KEGG[complete.cases(KEGG),]
+KEGG <- as.data.frame(KEGG)
+View(KEGG)
+library(VennDiagram)
+View(KEGG)
+set1 <- unique_gene[,1]
+set2 <- KEGG[,1]
+set1 <- unique(set1)
+set2 <- unique(set2)
+set1 <- as.data.frame(set1)
+set2 <- as.data.frame(set2)
+View(set1)
+View(set2)
+venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("ICGC","KEGG"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'icgc_KEGG.png',
+output=TRUE)
+venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("ICGC","KEGG"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'icgc_KEGG.png',
+cat.dist = 0.02,
+output=TRUE)
+venn.diagram(x = list(set1$set1,set2$set2),
+category.names = c("ICGC","KEGG"),
+fill = c("#EF7A6D","#63E398"),
+filename = 'icgc_KEGG.png',
+cat.dist = 0.05,
+output=TRUE)
+data <- read.csv("./work/mircancer.csv",header = T)
+library(readxl)
+mircancer <- read_excel("mircancer.xls")
+View(mircancer)
+data <- mircancer[c(3001:6000),]
+write.csv(data,file = "./work/mirna3001-6000(原版).csv",row.names =F, quote =TRUE)
+setwd("./icgc\\总")
+setwd("./icgc")
+setwd("./icgc\总")
+setwd("./icgc\\总\\")
+setwd("./icgc\\")
+setwd("./icgc")
+all_file <- list.files()
+all_file
+setwd("./icgc\\整合后\\总")
+all_file <- list.files()
+all_file
+n <- length(all_file)

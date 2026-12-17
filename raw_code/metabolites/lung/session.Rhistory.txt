@@ -1,0 +1,326 @@
+read.csv("./mbrole3-direct_24032211.tsv")
+read.ftable("./mbrole3-direct_24032211.tsv")
+read.ftable("./mbrole3-direct_24032211.tsv",row.var.names = 1)
+data <- read.table("./mbrole3-direct_24032211.tsv", sep="\t", header=TRUE)
+data
+head(data)
+head(data,c(4,4))
+data$FDR
+data$Annotation
+data$Set
+data$In.set
+data
+head(data,c(4,4))
+head(data,c(4,4))
+head(data,c(4,6))
+head(data,c(4,7))
+head(data,c(4,9))
+head(data,c(4,10))
+head(data,c(4,11))
+head(data,c(4,10))
+data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+library(tibb)
+library(tibble)
+data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+library(ggplot2)
+data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+?mutate
+library(dplyr)
+data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+# 筛选 p 值小于 0.05 的行
+filtered_data <- data %>%
+filter(p.value < 0.05) %>%
+mutate(Size = sqrt(In.set)) # 计算气泡大小
+filtered_data
+filtered_data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+# 筛选 p 值小于 0.05 的行
+filtered_data <- data %>%
+filter(FDR < 0.05) %>%
+mutate(Size = sqrt(In.set)) # 计算气泡大小
+filtered_data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "通路富集分析气泡图", size = "In Set", color = "FDR") # 定义标签和标题
+filtered_data
+data
+ggsave("pathway_enrichment_plot.pdf", plot, width = 20, height = 15, units = "cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR") # 定义标签和标题
+ggsave("./lung_plot.pdf", plot, width = 20, height = 15, units = "cm")
+ggsave("./lung_plot.pdf", plot, width = 25, height = 15, units = "cm")
+ggsave("./lung_plot.pdf", plot, width = 30, height = 15, units = "cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(y = reorder(Annotation, p.value), x = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "blue", high = "green") + # 从蓝色到绿色的颜色渐变
+theme_minimal() +
+theme(axis.text.y = element_text(angle = 0, hjust = 1)) +
+labs(y = "Annotation", x = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(y = reorder(Annotation, FDR, FUN = function(x) -max(1/x)), x = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "blue", high = "green") + # 从蓝色到绿色的颜色渐变
+theme_minimal() +
+theme(axis.text.y = element_text(angle = 0, hjust = 1)) +
+labs(y = "Annotation", x = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(y = reorder(Annotation, FDR, FUN = function(x) -max(1/x)), x = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "blue", high = "green") + # 从蓝色到绿色的颜色渐变
+theme_minimal() +
+theme(axis.text.y = element_text(angle = 0, hjust = 1)) +
+labs(y = "Annotation", x = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(y = reorder(Annotation, FDR), x = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "blue", high = "green") + # 从蓝色到绿色的颜色渐变
+theme_minimal() +
+theme(axis.text.y = element_text(angle = 0, hjust = 1)) +
+labs(y = "Annotation", x = "-log10(p.value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(y = reorder(Annotation, -FDR), x = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "blue", high = "green") + # 从蓝色到绿色的颜色渐变
+theme_minimal() +
+theme(axis.text.y = element_text(angle = 0, hjust = 1)) +
+labs(y = "Annotation", x = "-log10(p.value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "blue", high = "red") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR") # 定义标签和标题
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>% # 计算气泡大小，这里使用平方根来调整大小，你可以根据需要调整
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) + # 添加气泡，alpha用于调整透明度
+scale_size_continuous(range = c(3, 12)) + # 调整气泡大小的范围
+scale_color_gradient(low = "red", high = "blue") + # 定义颜色渐变
+theme_minimal() + # 使用简洁的主题
+theme(axis.text.x = element_text(angle = 90, hjust = 1)) + # 旋转x轴标签，便于阅读
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR") # 定义标签和标题
+plot
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1)) + # 将标签旋转45度
+labs(x = "Annotation", y = "-log10(p.value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存图表为PD
+plot
+ggsave("./lung_plot.pdf", plot, width = 30, height = 15, units = "cm")
+ggsave("./lung_plot.pdf", plot, width = 35, height = 15, units = "cm")
+ggsave("./lung_plot.pdf", plot, width = 40, height = 15)
+ggsave("./lung_plot.pdf", plot, width = 45, height = 15,unit="cm")
+ggsave("./lung_plot.pdf", plot, width = 60, height = 15,unit="cm")
+ggsave("./lung_plot.pdf", plot, width = 30, height = 15)
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 10, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+plot
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 40, height = 15,unit="cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 10, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 50, height = 15,unit="cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 20, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 50, height = 15,unit="cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 50, height = 15,unit="cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 50, height = 15,unit="cm")
+plot <- filtered_data %>%
+mutate(Size = sqrt(In.set)) %>%
+ggplot(aes(x = reorder(Annotation, -p.value), y = -log10(p.value), size = Size, color = FDR)) +
+geom_point(alpha = 0.6) +
+scale_size_continuous(range = c(3, 12)) +
+scale_color_gradient(low = "red", high = "blue") +
+theme_minimal() +
+theme(axis.text.x = element_text(angle = 45, hjust = 1, vjust = 1), # 调整标签旋转角度和对齐方式
+plot.margin = margin(t = 10, r = 10, b = 10, l = 40, unit = "mm")) + # 增加图表的边缘空间
+labs(x = "Annotation", y = "-log10(p-value)", title = "Metabolic pathway enrichment", size = "In Set", color = "FDR")
+# 使用ggsave保存调整后的图表为PDF
+ggsave("./lung_plot.pdf", plot, width = 50, height = 15,unit="cm")
+library(grDevices) # 载入需要的库
+# 定义基础颜色
+base_colors <- c("#4D457E", "#CD506B", "#E9DF45")
+# 创建渐变色调色板函数
+pal <- colorRampPalette(base_colors)
+# 使用这个调色板生成100个渐变色
+gradient_colors <- pal(100)
+# 打印前10个颜色值作为示例
+gradient_colors[1:10]
+# 创建一个包含100个元素的数据框，每个元素对应一个颜色
+df <- data.frame(x = 1:100, y = rep(1, 100))
+# 绘制条形图，使用gradient_colors为颜色填充
+ggplot(df, aes(x = factor(x), y = y)) +
+geom_bar(stat = "identity", fill = gradient_colors) +
+theme_void() +
+theme(legend.position = "none") +
+coord_flip()
+library(ggplot2)
+# 创建一个包含100个元素的数据框，每个元素对应一个颜色
+df <- data.frame(x = 1:100, y = rep(1, 100))
+# 绘制条形图，使用gradient_colors为颜色填充
+ggplot(df, aes(x = factor(x), y = y)) +
+geom_bar(stat = "identity", fill = gradient_colors) +
+theme_void() +
+theme(legend.position = "none") +
+coord_flip()
+#HMDB转化
+if (!requireNamespace("BiocManager", quietly = TRUE))
+install.packages("BiocManager")
+BiocManager::install("pathview")
+library(pathview)
+# 绘制通路图
+pathview(gene.data = gene_expression_data, pathway.id = "ko01100", species = "ko")
+# 绘制通路图
+pathview(pathway.id = "ko01100", species = "ko")
+?pathview
+# 绘制通路图
+pathview(gene.data = c("TP53","ERBB2"), pathway.id = "ko01100", species = "ko")
+# 加载pathview库
+library(pathview)
+# 创建基因表达数据
+# 假设TP53和ERBB2的表达值分别为5.5和7.3
+gene_expression_data <- c(TP53=5.5, ERBB2=7.3)
+# 绘制通路图
+pathview(gene.data = gene_expression_data,
+pathway.id = "ko01100",  # KEGG通路ID
+species = "ko",          # KEGG组织代码，"ko"代表KEGG Orthology
+out.suffix = "demo")     # 输出文件的后缀，帮助区分不同的输出文件
+library(pathview)
+# 假设基因表达数据为Entrez ID
+gene_expression_data <- c("7157"=5.5, "2064"=7.3)  # TP53和ERBB2的Entrez ID
+pathview(gene.data = gene_expression_data,
+pathway.id = "ko01100",
+species = "hsa",  # 人类的KEGG代码
+gene.idtype = "entrez",
+out.suffix = "corrected")
+library(pathview)
+# 假设基因表达数据为Entrez ID
+gene_expression_data <- c("7157"=5.5, "2064"=7.3)  # TP53和ERBB2的Entrez ID
+pathview(gene.data = gene_expression_data,
+pathway.id = "ko01100",
+species = "hsa",  # 人类的KEGG代码
+gene.idtype = "entrez",
+out.suffix = "corrected")

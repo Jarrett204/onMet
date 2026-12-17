@@ -1,0 +1,6 @@
+data <- read.csv("./work/mircancer.csv",header = T)
+library(readxl)
+mircancer <- read_excel("mircancer.xls")
+View(mircancer)
+data <- mircancer[c(3001:6000),]
+write.csv(data,file = "./work/mirna3001-6000(原版).csv",row.names =F, quote =TRUE)

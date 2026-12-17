@@ -1,0 +1,131 @@
+library(scMetabolismplus)
+library("Matrix")
+library(Seurat)
+library(rsvd)
+library(ggplot2)
+library(tibble)
+library(igraph)
+library(ggsci)
+library(dplyr)
+library(tidyr)
+library(ggraph)
+
+library(BiocParallel) 
+
+path <- commandArgs(trailingOnly = TRUE)[1]
+if (is.na(path)) {
+    stop("Please provide a working directory path as an argument.")
+}
+
+# ==================================================
+# 【修改在这里】 
+# 强制移除核心数限制的环境变量（这是解决报错的关键）
+Sys.unsetenv("_R_CHECK_LIMIT_CORES_")
+# ==================================================
+# --- 1. 设置全局参数 ---
+Cancer <- basename(path)
+phenotype <- "celltype"
+ncores_num <- 40 # 根据你的服务器配置调整
+
+# 定义你要跑的所有 Methods
+# 注意：确保你的环境里安装了相应的方法包（如 VISION, GSVA 等）
+methods_list <- c("AUCell", "ssGSEA", "VISION") 
+#methods_list <- c("VISION") 
+# 定义你要跑的所有 Databases
+databases_list <- c("GO", "Hallmark", "HMDB", "KEGG", "Reactome")
+
+# --- 2. 读取数据 (只读一次，节省时间) ---
+cat(sprintf(">>> Loading dataset: %s.rds ...\n", Cancer))
+Singlecell_origin <- readRDS(paste0("./", Cancer, ".rds"))
+
+# --- 3. 开始双重循环 (Method x Database) ---
+
+# --- 3. 开始双重循环 (Method x Database) ---
+
+for (current_method in methods_list) {
+  
+  # Set working directory for the current method
+  method_dir <- file.path(path, current_method)
+  if (!dir.exists(method_dir)) {
+    dir.create(method_dir, recursive = TRUE)
+  }
+  setwd(method_dir)
+  cat(sprintf(">>> Set working directory to: %s\n", getwd()))
+
+  for (current_db in databases_list) {
+    
+    # ======================================================
+    # 【改动1】：强制重置 Warning 设置
+    # 防止之前的包（如 AUCell/ssGSEA）把系统搞成"警告即报错"模式
+    options(warn = 1) 
+    # ======================================================
+
+    cat(paste0("\n======================================================\n"))
+    cat(sprintf(">>> Running Pipeline: Method=[%s] | Database=[%s]\n", current_method, current_db))
+    cat(paste0("======================================================\n"))
+    
+    # 使用 tryCatch 捕获错误
+    tryCatch({
+      
+      # A. 运行代谢评分
+      # ======================================================
+      # 【改动2】：使用 suppressWarnings() 包裹
+      # 这样 VISION 的 Matrix 写法警告会被直接忽略，不会触发报错
+      # ======================================================
+      cat("   -> Calculating scores...\n")
+      kk <- suppressWarnings(
+        scMetabolismplus::sc.metabolism.Seurat.pathway(
+          obj = Singlecell_origin, 
+          imputation = T, 
+          method = current_method, 
+          metabolism.type = current_db, 
+          Cancer = Cancer, 
+          ncores = ncores_num
+        )
+      )
+      
+      # 获取算出来的通路
+      input_pathway <- rownames(kk@assays$METABOLISM$score)
+      
+      if(length(input_pathway) == 0) {
+        stop("No pathways calculated.")
+      }
+      cat(sprintf("   -> Calculated %d pathways.\n", length(input_pathway)))
+      
+      # B. 绘图流程
+      
+      # 1. DotPlot
+      cat("   -> Plotting DotPlot...\n")
+      tt <- DotPlot.metabolism(kk, pathway = input_pathway, phenotype = phenotype, norm = "y")
+      
+      # 2. DimPlot
+      cat("   -> Plotting DimPlot...\n")
+      DimPlot.metabolism(kk, pathway = tt$pathway, dimention.reduction.run = F)
+      
+      # 3. VlnPlot
+      cat("   -> Plotting VlnPlot...\n")
+      VlnPlot.metabolism(kk, pathway = input_pathway, phenotype = phenotype)
+      
+      # 4. PathPCA
+      cat("   -> Plotting PathPCA...\n")
+      PathPCA.metabolism(kk, pathway = input_pathway, phenotype = phenotype, top_n = 3)
+      
+      cat(sprintf(">>> Success: [%s] - [%s]\n", current_method, current_db))
+      
+      # 清理内存
+      rm(kk, tt)
+      gc()
+      
+    }, error = function(e) {
+      # 报错处理模块
+      cat(paste0("\n!!! Error occurred in ", current_method, " - ", current_db, ":\n"))
+      cat(paste0("Error message: ", e$message, "\n"))
+      cat("!!! Skipping to next combination...\n")
+    })
+    
+  } # end database loop
+} # end method loop
+
+# 恢复默认设置
+options(warn = 0)
+cat("\n\nAll tasks finished!\n")
